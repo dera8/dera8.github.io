@@ -45,5 +45,7 @@ if __name__ == '__main__':
              word=inline(*w, prefix='w'), papers=''.join(paper(*p) for p in P), tiles=''.join(tile(i, *m) for i, m in enumerate(MATS)), counter=COUNTER)
     import re
     t = re.sub(r'<!--v-->(.*?)<!--/v-->', r'\1' if COUNTER else '', t, flags=re.S)
+    import hashlib  # version the CSS and JS, so a cached copy never meets a newer page
+    for f in ('assets/site.css', 'assets/site.js'): t = t.replace(f'"{f}"', f'"{f}?v={hashlib.sha256(open("../"+f, encoding="utf8").read().encode()).hexdigest()[:8]}"')
     for k, v in R.items(): t = t.replace('{{'+k+'}}', v)
     open('../index.html', 'w', encoding='utf8', newline='\n').write(t); print(len(t)//1024, 'KB')
