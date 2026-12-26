@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debora Russo: synthetic cities, real materials</title>
+<meta name="description" content="Debora Russo, researcher at the University of Naples Federico II. Material-aware synthetic cities for sensor simulation, perception and urban mobility.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://dera8.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dera8.github.io/">
+<meta property="og:title" content="Debora Russo: synthetic cities, real materials">
+<meta property="og:description" content="Datasets, tools and papers on cities that know what they are made of.">
+<meta property="og:image" content="https://dera8.github.io/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Mattone-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Debora Russo","url":"https://dera8.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"University of Naples Federico II"},"sameAs":["https://scholar.google.com/citations?user=oq0YhRcAAAAJ","https://orcid.org/0009-0003-8135-1901","https://github.com/dera8"]}</script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>{{screens}}</defs></svg>
+
+<header class="hero">
+  <div class="strip"><span>Researcher, University of Naples Federico II</span>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#materials">Materials</a><!--v--><a href="#visitors">Visitors</a><!--/v--></nav></div>
+  <h1><span>Debora</span> <span>Russo</span></h1>
+  <div class="scroller" tabindex="0" role="region" aria-label="Doodle panorama of the eight districts in the UR-MAT dataset. Scrolls sideways on small screens.">{{city}}</div>
+  <div class="reader">
+    <div class="modes" role="group" aria-label="Read the city as">
+      <button type="button" data-mode="photo" aria-pressed="true">Colour</button><button type="button" data-mode="material" aria-pressed="false">Material</button><button type="button" data-mode="lidar" aria-pressed="false">LiDAR</button>
+    </div>
+    <p id="readout" role="status"><b>Eight districts from my dataset, on one street.</b> Point at a surface, or tap it, to see what it is made of.</p>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <p class="big">To a camera a wall is a colour. To a LiDAR it is an echo.</p>
+  <div class="bio">
+    <img class="me" src="assets/art/debora.webp" width="720" height="900" alt="Debora Russo">
+    <p>I work on sensor simulation in the ATLAS group (Advanced Technologies for low-power, secure and reliable architectures and embedded systems) at the University of Naples Federico II. My research focuses on 3D reconstructions of real urban districts in which surfaces are annotated with their materials, so that cameras, LiDAR and other sensors can be simulated from physical properties and not from appearance alone.</p>
+    <p>I am now extending this work towards physical AI and automotive perception, where synthetic data can support the training and testing of systems before they reach the road.</p>
+    <p class="links"><a href="https://scholar.google.com/citations?user=oq0YhRcAAAAJ">Google Scholar</a><a href="https://orcid.org/0009-0003-8135-1901">ORCID</a><a href="https://github.com/dera8">GitHub</a></p>
+  </div>
+</section>
+
+<section id="projects" class="wall" aria-labelledby="h-projects">
+  <h2 id="h-projects">Projects</h2>
+  <article class="flyer urmat">
+    <h3><a href="https://dera8.github.io/UR-MAT/" aria-label="UR-MAT"><span>U</span><span>R</span><span>-</span><span>M</span><span>A</span><span>T</span></a></h3>
+    <img class="cut" src="assets/art/urmat.svg" width="1200" height="900" alt="The Louvre courtyard and pyramid drawn as one scene and cut into four slices: colour, material labels, depth and point cloud" loading="lazy">
+    <p>Eight European districts as images, depth, labels and 3D meshes, with a material on every surface.</p>
+    <p class="go"><a href="https://dera8.github.io/UR-MAT/">Project page</a><a href="https://doi.org/10.5281/zenodo.18911512">Dataset</a><a href="https://doi.org/10.1145/3746027.3758314">Paper</a><a href="https://github.com/dera8/UR-MAT">Code</a></p>
+  </article>
+  <article class="flyer synth">
+    <h3><a href="https://github.com/dera8/SynthCity">Synth City</a></h3>
+    {{synth}}
+    <p>Traffic for the days when nothing runs as usual. Strikes, stadium nights and closed roads, simulated on the streets of Genoa.</p>
+    <p class="go"><a href="https://github.com/dera8/SynthCity">Code</a><a href="https://doi.org/10.5281/zenodo.22036684">Dataset</a><a href="https://doi.org/10.1109/OJITS.2025.3626948">Paper</a></p>
+  </article>
+  <article class="flyer trace">
+    <h3><a href="https://dera8.github.io/TraceMat/">Trace Mat</a></h3>
+    {{trace}}
+    <p>Click a surface around the Maradona stadium and follow the evidence for its material through a graph, down to its LiDAR reflectance.</p>
+    <p class="go"><a href="https://dera8.github.io/TraceMat/">Live demo</a><a href="https://github.com/dera8/TraceMat">Code and data</a></p>
+  </article>
+</section>
+
+<section id="papers" aria-labelledby="h-papers">
+  <h2 id="h-papers">Papers</h2>
+  <ol class="papers">{{papers}}</ol>
+</section>
+
+<section id="materials" aria-labelledby="h-materials">
+  <h2 id="h-materials" aria-label="Materials">{{word}}</h2>
+  <p class="lead">The 14 classes I label cities with. Pick one to find it in the drawing at the top. The first number is how much LiDAR light a dry surface reflects at 904 nm, collected in <a href="https://github.com/dera8/TraceMat">TraceMat</a> from the <a href="https://doi.org/10.5281/zenodo.4263842">LUMA-SLUM</a> samples. A proxy comes from a similar material, an estimate has no samples behind it. Permittivity is for 3.5 GHz, from <span style="white-space:nowrap">ITU-R P.2040-4</span>.</p>
+  <ul class="tiles">{{tiles}}</ul>
+</section>
+
+<!--v--><section id="visitors" aria-labelledby="h-visitors">
+  <h2 id="h-visitors">Visitors</h2>
+  <div class="count"><p>Countries this page has been opened from.</p>
+    <div id="counter" data-counter="{{counter}}"><p class="local">The counter runs on dera8.github.io only.</p></div>
+    <p class="small">Counted by <a href="https://flagcounter.com/">Flag Counter</a>, which receives your IP address to work out the country.</p></div>
+</section><!--/v-->
+</main>
+
+<footer>
+  <p><b>Debora Russo</b><br>Naples, Italy</p>
+  <p><a href="https://scholar.google.com/citations?user=oq0YhRcAAAAJ">Google Scholar</a><br><a href="https://orcid.org/0009-0003-8135-1901">ORCID</a><br><a href="https://github.com/dera8">GitHub</a></p>
+  <p>Set in Mattone, an open font from <a href="https://www.collletttivo.it/typefaces">Collletttivo</a>. The city is drawn by <a href="https://github.com/dera8/dera8.github.io/tree/main/tools">a Python script</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
