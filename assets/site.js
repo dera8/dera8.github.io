@@ -71,8 +71,8 @@ $$('[data-bib]').forEach(b => b.addEventListener('click', async () => {
 (() => {
   const c = document.getElementById('counter');
   if (!c || !c.dataset.counter || (location.hostname !== 'dera8.github.io' && location.search !== '?counter')) return;
-  const [host, id] = c.dataset.counter.split('/'), a = document.createElement('a'), i = new Image();
-  a.href = `https://info.flagcounter.com/${id}`; i.alt = 'Visitors by country, with flags'; i.loading = 'lazy';
-  i.src = `https://${host}.flagcounter.com/count2/${id}/bg_FFFFFF/txt_111111/border_FFFFFF/columns_4/maxflags_24/viewers_3/labels_1/pageviews_0/flags_0/percent_0/`;
-  a.append(i); c.replaceChildren(a);
+  const [host, id] = c.dataset.counter.split('/'), i = new Image();
+  i.alt = 'Visitors by country, with flags'; i.loading = 'lazy';
+  i.src = `https://${host}.flagcounter.com/count2/${id}/bg_FFFFFF/txt_111111/border_FFFFFF/columns_3/maxflags_12/viewers_3/labels_0/pageviews_0/flags_0/percent_0/`;
+  c.replaceChildren(i);
 })();

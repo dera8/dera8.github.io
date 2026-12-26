@@ -90,18 +90,15 @@ h2{font:900 clamp(40px,8.6vw,150px)/.85 Mattone,Verdana,sans-serif;letter-spacin
 .tiles svg{width:100%;height:auto}.tiles button:hover svg{transform:translate(-3px,-3px)}
 .tiles b{display:block;margin-top:6px;font-size:1em}.tiles span{font-size:15px;line-height:1.3;display:block}
 
-/* visitors */
-#visitors{--paper:#2f6bff;background:#1c4fdc;color:#fff;padding:clamp(56px,7vw,110px) var(--pad);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,90px);align-items:end}
-#counter{background:#fff;color:var(--key);padding:16px;margin:18px 0;min-height:120px;display:inline-block;max-width:100%}
-#counter img{display:block;max-width:100%;height:auto}.small{font-size:15px}
-#visitors a:hover{background:#fff;color:var(--key)}#counter a:hover{background:none}
+/* visitors, in the footer */
+#counter img{display:block;width:180px;height:auto}#counter:empty{display:none}.small{font-size:15px}
 
-footer{display:grid;grid-template-columns:1fr 1fr 2fr;gap:24px;padding:36px var(--pad) 48px}footer p{max-width:36em}
+footer{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:24px;padding:36px var(--pad) 48px}footer p{max-width:36em}
 
 @media(min-width:1200px){:root{--lead:20px}}
 @media(max-width:1100px){.tiles{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:900px){
-  .intro,#visitors{grid-template-columns:1fr}
+  .intro{grid-template-columns:1fr}
   .urmat{display:flex}.trace,.synth{grid-column:1/-1;margin:0}
   .tiles{grid-template-columns:repeat(4,1fr)}
   .papers li{grid-template-columns:1fr}
