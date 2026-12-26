@@ -23,8 +23,8 @@
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs>{{screens}}</defs></svg>
 
 <header class="hero">
-  <div class="strip"><span>Researcher, University of Naples Federico II</span>
-    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#materials">Materials</a></nav></div>
+  <div class="strip"><p><b>Sensor simulation and synthetic data for physical AI</b>Researcher, University of Naples Federico II</p>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#materials">Materials</a><a href="#contact">Contact</a></nav></div>
   <h1><span>Debora</span> <span>Russo</span></h1>
   <div class="scroller" tabindex="0" role="region" aria-label="Doodle panorama of the eight districts in the UR-MAT dataset. Scrolls sideways on small screens.">{{city}}</div>
   <div class="reader">
@@ -40,9 +40,10 @@
   <p class="big">To a camera a wall is a colour. To a LiDAR it is an echo.</p>
   <div class="bio">
     <img class="me" src="assets/art/debora.webp" width="720" height="900" alt="Debora Russo">
-    <p>I work on sensor simulation in the ATLAS group (Advanced Technologies for low-power, secure and reliable architectures and embedded systems) at the University of Naples Federico II. My research focuses on 3D reconstructions of real urban districts in which surfaces are annotated with their materials, so that cameras, LiDAR and other sensors can be simulated from physical properties and not from appearance alone.</p>
-    <p>I am now extending this work towards physical AI and automotive perception, where synthetic data can support the training and testing of systems before they reach the road.</p>
-    <p class="links"><a href="https://scholar.google.com/citations?user=oq0YhRcAAAAJ">Google Scholar</a><a href="https://orcid.org/0009-0003-8135-1901">ORCID</a><a href="https://github.com/dera8">GitHub</a></p>
+    <p>I reconstruct real urban districts in 3D and annotate every surface with its material, so that cameras, LiDAR and other sensors can be simulated from physical properties and not from appearance alone.</p>
+    <p>I am now extending this work towards automotive perception, where synthetic data can support training and testing before a system reaches the road.</p>
+    <p class="small">Member of the ATLAS group (Advanced Technologies for low-power, secure and reliable architectures and embedded systems), University of Naples Federico II.</p>
+    <p class="links"><a href="mailto:debora.russo@unina.it">Email</a><a href="https://scholar.google.com/citations?user=oq0YhRcAAAAJ">Google Scholar</a><a href="https://orcid.org/0009-0003-8135-1901">ORCID</a><a href="https://github.com/dera8">GitHub</a></p>
   </div>
 </section>
 
@@ -53,6 +54,12 @@
     <img class="cut" src="assets/art/urmat.svg" width="1200" height="900" alt="The Louvre courtyard and pyramid drawn as one scene and cut into four slices: colour, material labels, depth and point cloud" loading="lazy">
     <p>Eight European districts as images, depth, labels and 3D meshes, with a material on every surface.</p>
     <p class="go"><a href="https://dera8.github.io/UR-MAT/">Project page</a><a href="https://doi.org/10.5281/zenodo.18911512">Dataset</a><a href="https://doi.org/10.1145/3746027.3758314">Paper</a><a href="https://github.com/dera8/UR-MAT">Code</a></p>
+    <div class="proof">
+      <figure><img src="assets/art/frame-rgb.webp" width="640" height="360" alt="Rendered view of the Louvre courtyard with the glass pyramid" loading="lazy"><figcaption>Rendered image</figcaption></figure>
+      <figure><img src="assets/art/frame-material.webp" width="640" height="360" alt="The same view as material labels: limestone in yellow, glass in cyan, cobblestone in orange" loading="lazy"><figcaption>Material labels</figcaption></figure>
+      <figure><img src="assets/art/frame-depth.webp" width="640" height="360" alt="The same view as a depth map" loading="lazy"><figcaption>Depth</figcaption></figure>
+    </div>
+    <ul class="nums"><li><b>8</b> European districts</li><li><b>14</b> material classes</li><li><b>18 GB</b> of open data</li><li><b>880+</b> unique downloads on Zenodo, December 2026</li></ul>
   </article>
   <article class="flyer synth">
     <h3><a href="https://github.com/dera8/SynthCity">Synth City</a></h3>
@@ -79,12 +86,20 @@
   <ul class="tiles">{{tiles}}</ul>
 </section>
 
+<section id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Contact</h2>
+  <div>
+    <p class="lead">For research collaborations, questions about the datasets, or work on sensor simulation and perception.</p>
+    <p class="mail"><a href="mailto:debora.russo@unina.it">debora.russo@unina.it</a></p>
+    <p class="links"><a href="https://scholar.google.com/citations?user=oq0YhRcAAAAJ">Google Scholar</a><a href="https://orcid.org/0009-0003-8135-1901">ORCID</a><a href="https://github.com/dera8">GitHub</a></p>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <p><b>Debora Russo</b><br>Naples, Italy</p>
-  <p><a href="https://scholar.google.com/citations?user=oq0YhRcAAAAJ">Google Scholar</a><br><a href="https://orcid.org/0009-0003-8135-1901">ORCID</a><br><a href="https://github.com/dera8">GitHub</a></p>
-  <p>Set in Mattone, an open font from <a href="https://www.collletttivo.it/typefaces">Collletttivo</a>. The city is drawn by <a href="https://github.com/dera8/dera8.github.io/tree/main/tools">a Python script</a>.<!--v--><br>Visits counted by <a href="https://flagcounter.com/">Flag Counter</a>, which receives your IP address.<!--/v--></p>
+  <p>Set in Mattone and Apfel Grotezk, open fonts from <a href="https://www.collletttivo.it/typefaces">Collletttivo</a>. The city is drawn by <a href="https://github.com/dera8/dera8.github.io/tree/main/tools">a Python script</a>.<!--v--><br>Visits counted by <a href="https://flagcounter.com/">Flag Counter</a>, which receives your IP address.<!--/v--></p>
   <!--v--><div id="counter" data-counter="{{counter}}"></div><!--/v-->
 </footer>
 <script src="assets/site.js" defer></script>

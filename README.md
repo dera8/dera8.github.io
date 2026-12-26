@@ -8,4 +8,4 @@ Personal site of Debora Russo. Static, no framework: GitHub Pages serves this fo
 
 LiDAR reflectance (dry, 903.9 nm) comes from `data/properties/lidar_reflectance_903nm.json` in [TraceMat](https://github.com/dera8/TraceMat); permittivity from ITU-R P.2040-4, Table 3, at 3.5 GHz.
 
-Font: Mattone (Regular, Bold, Black) by [Collletttivo](https://www.collletttivo.it/), SIL Open Font License (text in `assets/fonts`).
+Fonts: Mattone (Bold, Black) for titles and Apfel Grotezk (Regular, Fett) for text, by [Collletttivo](https://www.collletttivo.it/), SIL Open Font License (text in `assets/fonts`).
