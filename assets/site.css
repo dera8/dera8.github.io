@@ -56,7 +56,8 @@ h2{font:900 clamp(40px,8.6vw,150px)/.85 Mattone,Verdana,sans-serif;letter-spacin
 .wall{background:var(--key);color:var(--key);padding:clamp(40px,5vw,80px) var(--pad) clamp(56px,6vw,90px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(16px,1.8vw,30px);align-items:start}
 .wall h2{color:#fff;grid-column:1/-1}
 .flyer{padding:clamp(16px,1.4vw,24px);display:flex;flex-direction:column;gap:14px;min-width:0}
-.red{--paper:#ff5a3c}.blue{--paper:#8fb2ff}.yellow{--paper:#ffd400}.flyer{background:var(--paper)}
+/* card stock: paler tints of the three inks, so small text reads easily and the drawings stand out */
+.red{--paper:#ffb3a1}.blue{--paper:#c3d5ff}.yellow{--paper:#ffe98a}.flyer{background:var(--paper)}
 .flyer h3{container-type:inline-size}.flyer h3 a{display:block;text-decoration:none;font:900 14.6cqw/1.05 Mattone,Verdana,sans-serif;letter-spacing:-.05em;white-space:nowrap}
 .flyer h3 a:hover{background:none;color:inherit;opacity:.75}
 .pic{--paper:#fff;aspect-ratio:4/3;overflow:hidden}.pic img,.pic svg{display:block;width:100%;height:100%}
