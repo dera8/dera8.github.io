@@ -49,27 +49,28 @@
 
 <section id="projects" class="wall" aria-labelledby="h-projects">
   <h2 id="h-projects">Projects</h2>
-  <article class="flyer urmat">
-    <h3><a href="https://dera8.github.io/UR-MAT/" aria-label="UR-MAT"><span>U</span><span>R</span><span>-</span><span>M</span><span>A</span><span>T</span></a></h3>
-    <img class="cut" src="assets/art/urmat.svg" width="1200" height="900" alt="The Louvre courtyard and pyramid drawn as one scene and cut into four slices: colour, material labels, depth and point cloud" loading="lazy">
+  <!-- One card per project. To add one, copy an article and pick a paper colour: red, blue or yellow. -->
+  <article class="flyer red">
+    <h3><a href="https://dera8.github.io/UR-MAT/">UR-MAT</a></h3>
+    <div class="pic"><img src="assets/art/urmat.svg" width="1200" height="900" alt="The Louvre courtyard and pyramid drawn as one scene and cut into four slices: colour, material labels, depth and point cloud" loading="lazy"></div>
     <p>Eight European districts as images, depth, labels and 3D meshes, with a material on every surface.</p>
-    <p class="go"><a href="https://dera8.github.io/UR-MAT/">Project page</a><a href="https://doi.org/10.5281/zenodo.18911512">Dataset</a><a href="https://doi.org/10.1145/3746027.3758314">Paper</a><a href="https://github.com/dera8/UR-MAT">Code</a></p>
     <div class="proof">
-      <figure><img src="assets/art/frame-rgb.webp" width="640" height="360" alt="Rendered view of the Louvre courtyard with the glass pyramid" loading="lazy"><figcaption>Rendered image</figcaption></figure>
-      <figure><img src="assets/art/frame-material.webp" width="640" height="360" alt="The same view as material labels: limestone in yellow, glass in cyan, cobblestone in orange" loading="lazy"><figcaption>Material labels</figcaption></figure>
+      <figure><img src="assets/art/frame-rgb.webp" width="640" height="360" alt="Rendered view of the Louvre courtyard with the glass pyramid" loading="lazy"><figcaption>Rendered</figcaption></figure>
+      <figure><img src="assets/art/frame-material.webp" width="640" height="360" alt="The same view as material labels: limestone in yellow, glass in cyan, cobblestone in orange" loading="lazy"><figcaption>Materials</figcaption></figure>
       <figure><img src="assets/art/frame-depth.webp" width="640" height="360" alt="The same view as a depth map" loading="lazy"><figcaption>Depth</figcaption></figure>
     </div>
-    <ul class="nums"><li><b>8</b> European districts</li><li><b>14</b> material classes</li><li><b>18 GB</b> of open data</li><li><b>880+</b> unique downloads on Zenodo, December 2026</li></ul>
+    <p class="nums"><b>14</b> material classes, <b>18 GB</b> of open data, <b>880+</b> unique downloads on Zenodo (December 2026).</p>
+    <p class="go"><a href="https://dera8.github.io/UR-MAT/">Project page</a><a href="https://doi.org/10.5281/zenodo.18911512">Dataset</a><a href="https://doi.org/10.1145/3746027.3758314">Paper</a><a href="https://github.com/dera8/UR-MAT">Code</a></p>
   </article>
-  <article class="flyer synth">
-    <h3><a href="https://github.com/dera8/SynthCity">Synth City</a></h3>
-    {{synth}}
+  <article class="flyer blue">
+    <h3><a href="https://github.com/dera8/SynthCity">SynthCity</a></h3>
+    <div class="pic">{{synth}}</div>
     <p>Traffic for the days when nothing runs as usual. Strikes, stadium nights and closed roads, simulated on the streets of Genoa.</p>
     <p class="go"><a href="https://github.com/dera8/SynthCity">Code</a><a href="https://doi.org/10.5281/zenodo.22036684">Dataset</a><a href="https://doi.org/10.1109/OJITS.2025.3626948">Paper</a></p>
   </article>
-  <article class="flyer trace">
-    <h3><a href="https://dera8.github.io/TraceMat/">Trace Mat</a></h3>
-    {{trace}}
+  <article class="flyer yellow">
+    <h3><a href="https://dera8.github.io/TraceMat/">TraceMat</a></h3>
+    <div class="pic whole">{{trace}}</div>
     <p>Click a surface around the Maradona stadium and follow the evidence for its material through a graph, down to its LiDAR reflectance.</p>
     <p class="go"><a href="https://dera8.github.io/TraceMat/">Live demo</a><a href="https://github.com/dera8/TraceMat">Code and data</a></p>
   </article>

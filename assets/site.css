@@ -53,28 +53,17 @@ h1 span{display:block}h1 span+span{font-size:19.85vw;margin-top:.045em}
 
 /* flyers */
 h2{font:900 clamp(40px,8.6vw,150px)/.85 Mattone,Verdana,sans-serif;letter-spacing:-.05em;text-transform:uppercase}
-.wall{background:var(--key);color:var(--key);padding:clamp(40px,5vw,80px) var(--pad) clamp(56px,7vw,110px);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,2.6vw,44px)}
+.wall{background:var(--key);color:var(--key);padding:clamp(40px,5vw,80px) var(--pad) clamp(56px,6vw,90px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(16px,1.8vw,30px);align-items:start}
 .wall h2{color:#fff;grid-column:1/-1}
-.flyer{padding:clamp(18px,2vw,34px);display:flex;flex-direction:column;gap:18px;position:relative;min-width:0;transition:transform .12s steps(2)}
-.flyer h3{margin:0;container-type:inline-size}.flyer h3 a{text-decoration:none;display:block}.flyer h3 a:hover{background:none;color:inherit;opacity:.75}
-
-.flyer>p{font-size:var(--lead);line-height:1.35;max-width:30em}
-.go{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:700;margin-top:auto;padding-top:6px}
-.urmat{--paper:#ff5a3c;background:var(--paper);grid-column:1/-1;display:grid;grid-template-columns:1.45fr 1fr;column-gap:36px}
-.urmat h3{grid-column:1/-1}
-.urmat h3 a{display:flex;justify-content:space-between;font:900 17.4cqw/.8 Mattone,Verdana,sans-serif;letter-spacing:-.04em}
-.urmat .cut{grid-row:2/4;width:100%;height:auto;display:block}
-.urmat>p:first-of-type{font:900 clamp(23px,2.9vw,52px)/1.05 Mattone,Verdana,sans-serif}
-.proof{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.proof figure{margin:0}.proof img{display:block;width:100%;height:auto;border:5px solid var(--key)}.proof figcaption{font-weight:700;margin-top:6px}
-.nums{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 24px;border-top:5px solid var(--key);padding-top:16px;line-height:1.3}
-.nums b{display:block;font:900 clamp(34px,5vw,84px)/1 Mattone,Verdana,sans-serif;letter-spacing:-.04em;white-space:nowrap}
-.trace{background:#ffd400;align-self:start;grid-column:8/-1;margin-top:clamp(0px,5vw,84px);transform:rotate(.7deg)}
-.trace h3 a{font:900 26.6cqw/.8 Mattone,Verdana,sans-serif;letter-spacing:-.05em}
-.synth{background:#8fb2ff;grid-column:1/8;transform:rotate(-.6deg)}
-.synth h3 a{font:900 24.8cqw/1 Mattone,Verdana,sans-serif;padding-bottom:.16em;letter-spacing:-.05em}
-.trace:hover,.synth:hover,.trace:focus-within,.synth:focus-within{transform:none}
-.trace svg{margin-top:-2vw}.flyer svg{width:100%;height:auto}
+.flyer{padding:clamp(16px,1.4vw,24px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.red{--paper:#ff5a3c}.blue{--paper:#8fb2ff}.yellow{--paper:#ffd400}.flyer{background:var(--paper)}
+.flyer h3{container-type:inline-size}.flyer h3 a{display:block;text-decoration:none;font:900 14.6cqw/1.05 Mattone,Verdana,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+.flyer h3 a:hover{background:none;color:inherit;opacity:.75}
+.pic{--paper:#fff;aspect-ratio:4/3;overflow:hidden}.pic img,.pic svg{display:block;width:100%;height:100%}
+.flyer>p{line-height:1.38}
+.go{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;padding-top:4px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.proof figure{margin:0}.proof img{display:block;width:100%;height:auto;border:3px solid var(--key)}.proof figcaption{font-size:16px;line-height:1.2;margin-top:4px}
 
 /* papers */
 #papers{padding:clamp(64px,8vw,130px) var(--pad)}
@@ -111,7 +100,6 @@ footer{display:grid;grid-template-columns:1fr 2fr auto;gap:24px;padding:36px var
 @media(max-width:1100px){.tiles{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:900px){
   .intro,#contact{grid-template-columns:1fr}
-  .urmat{display:flex}.trace,.synth{grid-column:1/-1;margin:0}
   .tiles{grid-template-columns:repeat(4,1fr)}
   .papers li{grid-template-columns:1fr}
 }
@@ -121,7 +109,7 @@ footer{display:grid;grid-template-columns:1fr 2fr auto;gap:24px;padding:36px var
   .scroller{margin-top:-15vw}.city{width:250vw;max-width:none}
   .reader{flex-direction:column}.modes button{flex:1;padding:0 6px;border-bottom:5px solid var(--key)}.modes button:last-child{border-right:0}
   #readout{min-height:112px;align-self:stretch}
-  .tiles,.nums{grid-template-columns:repeat(2,1fr)}.proof{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,1fr)}
   .go a,.go button,.links a{padding:6px 0}
   footer{grid-template-columns:1fr}
 }

@@ -4,11 +4,12 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import art, city, urmat
 COUNTER = 's05/IvyS'  # Flag Counter handle, e.g. 's05/AbCd'. Empty = no counter in the footer
 
-def inline(D, W, H, cls='', prefix='', label=''):
+def inline(D, W, H, cls='', prefix='', label='', fill=False):
     b = ''.join(D.defs)+'\0'+''.join(D.out)
     if prefix: b = b.replace('id="q', f'id="{prefix}q').replace('url(#q', f'url(#{prefix}q')
+    fit = ' preserveAspectRatio="xMidYMid slice"' if fill else ''
     d, o = b.split('\0'); a = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
-    return f'<svg class="{cls}" viewBox="0 0 {W} {H}" {a}><defs>{d}</defs>{o}</svg>'
+    return f'<svg class="{cls}" viewBox="0 0 {W} {H}"{fit} {a}><defs>{d}</defs>{o}</svg>'
 
 ME = 'Debora Russo'; AM, GD, NM, VV = 'Domenico Amalfitano', 'Gerardo Di Martino', 'Nicola Mazzocca', 'Valeria Vittorini'
 P = [
@@ -41,7 +42,7 @@ if __name__ == '__main__':
     t = open('template.html', encoding='utf8').read()
     w = art.word('MATERIALS', ['brick', 'glass', 'tiles', 'cobblestone', 'wood', 'slate', 'limestone', 'steel', 'plastic'], ['O', 'b', 'Y', '', 'o', 'B', 'y', '', 'O'])
     R = dict(screens=city.screens()+''.join(city.scan(m, r) for m, _, r, *_ in MATS if r), city=inline(*city.panorama(), cls='city', label='A doodle street with Bryggen, Canary Wharf, the Louvre, CityLife, Trastevere, Siemensstadt, Eixample and the Maradona stadium, each surface filled with the pattern of its material'),
-             trace=inline(*art.tracemat(), prefix='a', label='Doodle: threads tie the walls and roofs around a stadium to a graph of material samples'), synth=inline(*art.synthcity(), prefix='b', label='Doodle street map with buses, a tram and one road crossed out'),
+             trace=inline(*art.tracemat(), prefix='a', label='Doodle: threads tie the walls and roofs around a stadium to a graph of material samples'), synth=inline(*art.synthcity(), prefix='b', fill=True, label='Doodle street map with buses, a tram and one road crossed out'),
              word=inline(*w, prefix='w'), papers=''.join(paper(*p) for p in P), tiles=''.join(tile(i, *m) for i, m in enumerate(MATS)), counter=COUNTER)
     import re
     t = re.sub(r'<!--v-->(.*?)<!--/v-->', r'\1' if COUNTER else '', t, flags=re.S)
