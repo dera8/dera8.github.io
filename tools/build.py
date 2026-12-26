@@ -2,7 +2,7 @@
 import html, os, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import art, city, urmat
-COUNTER = ''  # Flag Counter handle, e.g. 's05/AbCd'. Empty = the Visitors section is left out
+COUNTER = 's05/IvyS'  # Flag Counter handle, e.g. 's05/AbCd'. Empty = the Visitors section is left out
 
 def inline(D, W, H, cls='', prefix='', label=''):
     b = ''.join(D.defs)+'\0'+''.join(D.out)
