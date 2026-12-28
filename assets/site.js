@@ -51,6 +51,33 @@ $$('.tiles button').forEach(b => b.addEventListener('click', () => {
 }));
 addEventListener('keydown', e => { if (e.key === 'Escape' && held) { hold(null); idle(); } });
 
+// a slow pan along the street; it waits while someone is pointing, scrolling or looking for a material
+(() => {
+  const sc = $('.scroller'), btn = $('.pan');
+  let on = !matchMedia('(prefers-reduced-motion: reduce)').matches, over = false, seen = true, dir = 1, x = 0, last = 0;
+  const label = () => { btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-label', on ? 'Pause the moving street' : 'Move along the street'); };
+  const stop = () => { if (on) { on = false; label(); } };
+  btn.hidden = false; label();
+  btn.addEventListener('click', () => { on = !on; label(); });
+  sc.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') over = true; });
+  sc.addEventListener('pointerleave', () => { over = false; });
+  sc.addEventListener('touchstart', stop, { passive: true });
+  sc.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
+  sc.addEventListener('keydown', stop);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(sc);
+  requestAnimationFrame(function step(t) {
+    const dt = Math.min(50, t - last); last = t;
+    if (on && !over && seen && !held) {
+      const end = sc.scrollWidth - sc.clientWidth;
+      if (Math.abs(sc.scrollLeft - x) > 2) x = sc.scrollLeft; // moved by hand or by a material tile
+      x += dir * dt * .028;
+      if (x >= end) { x = end; dir = -1; } else if (x <= 0) { x = 0; dir = 1; }
+      sc.scrollLeft = x;
+    }
+    requestAnimationFrame(step);
+  });
+})();
+
 // the sun and the buses look at the pointer
 const pupils = $$('.pu', city);
 addEventListener('pointermove', e => {
