@@ -84,19 +84,16 @@ def bus(D, x, y, p, w=150, full=False):
         for i in range(int((w-26)/30)): D.blk(D.ell(x+22+i*30, y-47, 7)); D.blk(D.d([(x+12+i*30, y-38), (x+15+i*30, y-44), (x+29+i*30, y-44), (x+32+i*30, y-38)], True, .3))
 
 def day(D, i):
-    night = i == 2
-    D.out.append(f'<path d="M0 0H{PW}V{ROAD}H0Z" fill="{"#14235c" if night else "#fff"}"/>')
-    if night:
-        for a, b in [(250, 84), (330, 60), (118, 88), (478, 40), (232, 112)]: D.out.append(f'<path d="M{a} {b}h.1" stroke="#fff" stroke-width="7" stroke-linecap="round"/>')
-    else: D.out.append(f'<path class="c t{"oyby"[i] if i else "b"}" d="M0 0H{PW}V{ROAD}H0Z"/>')
-    lanterna(D, 522, night); houses(D, 24, night); stadium(D, 262, night); road(D); metro(D, i == 1)
+    match = i == 2                                  # an afternoon match, 15:00 to 18:00 in the paper
+    D.out.append(f'<path d="M0 0H{PW}V{ROAD}H0Z" fill="#fff"/><path class="c t{"byoy"[i]}" d="M0 0H{PW}V{ROAD}H0Z"/>')
+    lanterna(D, 522, False); houses(D, 24, False); stadium(D, 262, match); road(D); metro(D, i == 1)
     lo, hi = ROAD+80, ROAD+37
     if i == 0:
         car(D, 416, hi, 'Y', True); bus(D, 70, lo-2, 'O'); car(D, 330, lo, 'B')
     if i == 1:                                      # everyone waits for the bus
         for k in range(13): person(D, 210+k*27+D.j(3), lo-2-(k % 2)*7, ('O', 'Y', 'B', '')[k % 4])
         bus(D, 12, lo-2, 'O', 162, True); D.line(f'M{572} {lo}V{lo-46}', 5); D.rect(554, lo-70, 36, 25, plate='Y', w=4)
-    if i == 2:                                      # three times the usual demand
+    if i == 2:                                      # demand towards the stadium raised by 300%
         for k in range(6): car(D, -40+k*102, hi, 'YOBYOB'[k], False)
         for k in range(6): car(D, 0+k*102, lo, 'BYOOBY'[k], False)
     if i == 3:                                      # closed: queue on one side, nobody on the other
@@ -107,7 +104,7 @@ def day(D, i):
         c = (421, ROAD+22)
         for a in (-1, 1): D.surf([(c[0]-66*a-15, c[1]-62), (c[0]-66*a+15, c[1]-68), (c[0]+66*a+15, c[1]+62), (c[0]+66*a-15, c[1]+68)], plate='O', w=6)
 
-NAMES = ('NORMAL DAY', 'STRIKE', 'MATCH NIGHT', 'ROAD CLOSED')
+NAMES = ('NORMAL DAY', 'STRIKE', 'MATCH DAY', 'ROAD CLOSED')
 
 def flyer():
     D = Doodle(41, 1.3)
@@ -122,6 +119,12 @@ def flyer():
 def save(path):
     D, w, h = flyer(); s = city.svg(D, w, h).replace('<defs>', f'<style>{city.CSS}</style><defs>', 1)
     open(path, 'w', encoding='utf8', newline='\n').write(s)
+
+def save_days(folder):
+    """the four panels as single files, for the SynthCity project page"""
+    for i, n in enumerate(('normal', 'strike', 'match', 'closed')):
+        D = Doodle(41+i, 1.3); day(D, i)
+        open(f'{folder}/day-{n}.svg', 'w', encoding='utf8', newline='\n').write(city.svg(D, PW, PH).replace('<defs>', f'<style>{city.CSS}</style><defs>', 1))
 
 if __name__ == '__main__':
     import sys; save(sys.argv[1])
