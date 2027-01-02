@@ -51,6 +51,22 @@ $$('.tiles button').forEach(b => b.addEventListener('click', () => {
 }));
 addEventListener('keydown', e => { if (e.key === 'Escape' && held) { hold(null); idle(); } });
 
+// tabs follow the address (#papers), so each one can be linked and the Back button works
+const root = document.documentElement, tabs = $$('.strip nav a'), title = document.title;
+function show() {
+  const v = location.hash.slice(1) || 'home', tab = tabs.find(a => a.hash === '#' + v);
+  if (!tab) return; // another anchor, such as the skip link
+  const moved = root.dataset.view !== v;
+  root.dataset.view = v;
+  tabs.forEach(a => a === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = v === 'home' ? title : `${tab.textContent} | Debora Russo`;
+  if (moved) { if (held) hold(null); idle(); }
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+addEventListener('hashchange', show);
+tabs.forEach(a => a.addEventListener('click', () => { if (a.hash === location.hash) scrollTo({ top: 0 }); }));
+show();
+
 // a slow pan along the street; it waits while someone is pointing, scrolling or looking for a material
 (() => {
   const sc = $('.scroller'), btn = $('.pan');
@@ -81,7 +97,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && held) { hold(null);
 // the sun and the buses look at the pointer
 const pupils = $$('.pu', city);
 addEventListener('pointermove', e => {
-  if (scrollY > innerHeight || e.pointerType === 'touch') return;
+  if (scrollY > innerHeight || e.pointerType === 'touch' || !city.getClientRects().length) return;
   for (const p of pupils) {
     const r = p.getBoundingClientRect(), a = Math.atan2(e.clientY - r.y, e.clientX - r.x), k = p.getBBox().width * .42;
     p.style.transform = `translate(${Math.cos(a) * k}px,${Math.sin(a) * k}px)`;

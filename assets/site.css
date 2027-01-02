@@ -21,15 +21,24 @@ a:hover{background:var(--key);color:#fff}
 .c{mix-blend-mode:multiply}.fo{fill:var(--o)}.fb{fill:var(--b)}.fy{fill:var(--y)}.to{fill:url(#ho)}.tb{fill:url(#hb)}.ty{fill:url(#hy)}
 svg{display:block}
 
+/* tabs: html[data-view] is set by the script in the head; print and no-JavaScript get the whole page */
+@media screen{
+  [data-view=home] [data-in]:not([data-in~=home]),[data-view=projects] [data-in]:not([data-in~=projects]),[data-view=papers] [data-in]:not([data-in~=papers]),[data-view=materials] [data-in]:not([data-in~=materials]),[data-view=contact] [data-in]:not([data-in~=contact]){display:none!important}
+  [data-view] [data-in],main{scroll-margin-top:100vh}
+}
+body,main{display:flex;flex-direction:column}body{min-height:100svh}main{flex:1 0 auto;min-width:0}main:focus{outline:0}
+main>*{min-width:0}.wall,#contact{flex:1 0 auto}
+
 /* hero */
-.strip{display:flex;justify-content:space-between;gap:20px;padding:18px var(--pad) 14px}
+.strip{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:14px var(--pad) 0;position:sticky;top:0;z-index:5;background:#fff;border-bottom:5px solid var(--key)}.strip>div{padding-bottom:12px}
 .strip p{margin-top:6px;line-height:1.3}
-.strip nav{font-weight:700;display:flex;gap:clamp(14px,2vw,32px)}
+.strip nav{font-weight:700;display:flex}.strip nav a{text-decoration:none;padding:12px clamp(10px,1.3vw,20px)}.strip nav a:hover{background:var(--y);color:var(--key)}.strip nav a[aria-current]{background:var(--key);color:#fff}
 h1{font:900 clamp(28px,2.7vw,46px)/1 Mattone,Verdana,sans-serif;letter-spacing:-.03em}
 /* the city fills the first screen: what is left under the name and above the reader bar */
 .scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:relative}
 .scroller::-webkit-scrollbar{display:none}
-.city{--h:max(400px,100svh - 184px);width:max(101vw,var(--h)*2900/960);max-width:none;height:auto}
+.city{--h:max(400px,100svh - 166px);width:max(101vw,var(--h)*2900/960);max-width:none;height:auto}
+[data-view=materials] .city{--h:max(300px,46svh)}
 .reader{display:flex;align-items:stretch;border-block:5px solid var(--key);min-height:68px}
 .modes{display:flex;flex:none}
 .modes button{font:700 1em "Apfel Grotezk",Arial,sans-serif;border:0;border-right:5px solid var(--key);background:#fff;color:var(--key);padding:0 clamp(16px,2vw,32px);cursor:pointer;min-height:58px}
@@ -53,8 +62,8 @@ h1{font:900 clamp(28px,2.7vw,46px)/1 Mattone,Verdana,sans-serif;letter-spacing:-
 .links{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700}
 
 /* flyers */
-h2{font:900 clamp(40px,8.6vw,150px)/.85 Mattone,Verdana,sans-serif;letter-spacing:-.05em;text-transform:uppercase}
-.wall{background:var(--key);color:var(--key);padding:clamp(40px,5vw,80px) var(--pad) clamp(56px,6vw,90px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(16px,1.8vw,30px);align-items:start}
+h2{font:900 clamp(36px,5vw,84px)/.9 Mattone,Verdana,sans-serif;letter-spacing:-.05em;text-transform:uppercase}
+.wall{background:var(--key);color:var(--key);padding:clamp(40px,5vw,80px) var(--pad) clamp(56px,6vw,90px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(16px,1.8vw,30px);align-items:start;align-content:start}
 .wall h2{color:#fff;grid-column:1/-1}
 .flyer{padding:clamp(16px,1.4vw,24px);display:flex;flex-direction:column;gap:14px;min-width:0}
 /* card stock: paler tints of the three inks, so small text reads easily and the drawings stand out */
@@ -68,7 +77,7 @@ h2{font:900 clamp(40px,8.6vw,150px)/.85 Mattone,Verdana,sans-serif;letter-spacin
 .proof figure{margin:0}.proof img{display:block;width:100%;height:auto;border:3px solid var(--key)}.proof figcaption{font-size:16px;line-height:1.2;margin-top:4px}
 
 /* papers */
-#papers{padding:clamp(64px,8vw,130px) var(--pad)}
+#papers{padding:clamp(40px,5vw,80px) var(--pad)}
 .papers{border-top:5px solid var(--key);margin-top:clamp(28px,4vw,60px)}
 .papers li{display:grid;grid-template-columns:minmax(80px,1.5fr) 6.8fr 3.9fr;gap:10px clamp(16px,2.4vw,44px);padding:22px 0 24px;border-bottom:5px solid var(--key)}
 .yr{font:900 clamp(24px,2.6vw,44px)/1 Mattone,Verdana,sans-serif;letter-spacing:-.05em}
@@ -79,8 +88,8 @@ h2{font:900 clamp(40px,8.6vw,150px)/.85 Mattone,Verdana,sans-serif;letter-spacin
 .papers li:hover .yr{color:#c22a0e}
 
 /* materials */
-#materials{border-top:5px solid var(--key);padding:clamp(64px,8vw,130px) var(--pad)}
-#materials h2 svg{width:100%;height:auto}
+#materials{padding:clamp(40px,5vw,80px) var(--pad)}
+#materials h2 svg{width:min(100%,820px);height:auto}
 .lead{max-width:40em;margin:clamp(24px,3vw,44px) 0;font-size:var(--lead)}
 .tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:26px 14px}
 .tiles button{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer}
@@ -89,7 +98,7 @@ h2{font:900 clamp(40px,8.6vw,150px)/.85 Mattone,Verdana,sans-serif;letter-spacin
 .tiles b{display:block;margin-top:6px;font-size:1em}.tiles span{font-size:16px;line-height:1.3;display:block}
 
 /* contact */
-#contact{background:#1c4fdc;color:#fff;padding:clamp(56px,7vw,110px) var(--pad);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,90px);align-items:end}
+#contact{background:#1c4fdc;color:#fff;padding:clamp(40px,5vw,80px) var(--pad);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,90px);align-items:start;align-content:start}
 #contact .lead{margin:0 0 20px;max-width:30em}#contact a:hover{background:#fff;color:var(--key)}
 .mail{font:700 clamp(29px,3.3vw,60px)/1.1 "Apfel Grotezk",Arial,sans-serif;letter-spacing:-.02em;white-space:nowrap;margin-bottom:22px}
 
@@ -106,7 +115,7 @@ footer{display:grid;grid-template-columns:1fr 2fr auto;gap:24px;padding:36px var
   .papers li{grid-template-columns:1fr}
 }
 @media(max-width:640px){
-  .strip{flex-direction:column;gap:4px;font-size:16px}.strip nav{justify-content:space-between;gap:8px}.strip nav a{padding:9px 0}
+  .strip{display:contents;font-size:16px}.strip>div{padding:14px var(--pad) 8px}.strip nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:5px solid var(--key);font-size:clamp(14px,4.2vw,16px)}.strip nav a{flex:1 1 auto;text-align:center;padding:12px 4px}
   .city{--h:clamp(300px,100svh - 390px,460px)}
   .reader{flex-direction:column}.modes button{flex:1;padding:0 6px;border-bottom:5px solid var(--key)}.modes button:last-child{border-right:0}
   #readout{min-height:112px;align-self:stretch}.pan{margin:0;align-self:flex-start;padding:0 16px;min-width:0}

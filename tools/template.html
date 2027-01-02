@@ -16,15 +16,22 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Mattone-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<script>/* one tab at a time; without JavaScript the page stays whole */
+(d=>{const v=location.hash.slice(1);d.dataset.view=['projects','papers','materials','contact'].includes(v)?v:'home'})(document.documentElement)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Debora Russo","url":"https://dera8.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"University of Naples Federico II"},"sameAs":["https://scholar.google.com/citations?user=oq0YhRcAAAAJ","https://orcid.org/0009-0003-8135-1901","https://github.com/dera8"]}</script>
 </head>
 <body>
-<a class="skip" href="#projects">Skip to projects</a>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs>{{screens}}</defs></svg>
 
-<header class="hero">
-  <div class="strip"><div><h1>Debora Russo</h1><p><b>Sensor simulation and synthetic data for physical AI.</b> Researcher, University of Naples Federico II</p></div>
-    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#materials">Materials</a><a href="#contact">Contact</a></nav></div>
+<header class="strip">
+  <div><h1>Debora Russo</h1><p><b>Sensor simulation and synthetic data for physical AI.</b> Researcher, University of Naples Federico II</p></div>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#materials">Materials</a><a href="#contact">Contact</a></nav>
+</header>
+
+<!-- Each block says in data-in which tabs show it. -->
+<main id="main" tabindex="-1">
+<div id="home" class="hero" data-in="home materials">
   <div class="scroller" tabindex="0" role="region" aria-label="Doodle panorama of the eight districts in the UR-MAT dataset. Scrolls sideways.">{{city}}</div>
   <div class="reader">
     <div class="modes" role="group" aria-label="Read the city as">
@@ -33,10 +40,9 @@
     <p id="readout" role="status"><b>Eight districts from my dataset, on one street.</b> Point at a surface, or tap it, to see what it is made of.</p>
     <button type="button" class="pan" hidden>Pause</button>
   </div>
-</header>
+</div>
 
-<main>
-<section class="intro">
+<section class="intro" data-in="home">
   <p class="big">To a camera a wall is a colour. To a LiDAR it is an echo.</p>
   <div class="bio">
     <img class="me" src="assets/art/debora.webp" width="720" height="900" alt="Debora Russo">
@@ -47,7 +53,7 @@
   </div>
 </section>
 
-<section id="projects" class="wall" aria-labelledby="h-projects">
+<section id="projects" data-in="projects" class="wall" aria-labelledby="h-projects">
   <h2 id="h-projects">Projects</h2>
   <!-- One card per project. To add one, copy an article and pick a paper colour: red, blue or yellow. -->
   <article class="flyer red">
@@ -76,18 +82,18 @@
   </article>
 </section>
 
-<section id="papers" aria-labelledby="h-papers">
+<section id="papers" data-in="papers" aria-labelledby="h-papers">
   <h2 id="h-papers">Papers</h2>
   <ol class="papers">{{papers}}</ol>
 </section>
 
-<section id="materials" aria-labelledby="h-materials">
+<section id="materials" data-in="materials" aria-labelledby="h-materials">
   <h2 id="h-materials" aria-label="Materials">{{word}}</h2>
   <p class="lead">The 14 classes I label cities with. Pick one to find it in the drawing at the top. The first number is how much LiDAR light a dry surface reflects at 904 nm, collected in <a href="https://github.com/dera8/TraceMat">TraceMat</a> from the <a href="https://doi.org/10.5281/zenodo.4263842">LUMA-SLUM</a> samples. A proxy comes from a similar material, an estimate has no samples behind it. Permittivity is for 3.5 GHz, from <span style="white-space:nowrap">ITU-R P.2040-4</span>.</p>
   <ul class="tiles">{{tiles}}</ul>
 </section>
 
-<section id="contact" aria-labelledby="h-contact">
+<section id="contact" data-in="contact" aria-labelledby="h-contact">
   <h2 id="h-contact">Contact</h2>
   <div>
     <p class="lead">For research collaborations, questions about the datasets, or work on sensor simulation and perception.</p>
